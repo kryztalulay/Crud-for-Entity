@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Entity — Variation 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>Entity Manager</h1>
+    <p>Manage your records below.</p>
+  </div>
+  <button class="btn-new" onclick="openForm()">+ Add New</button>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="Search by name or email..." oninput="render()" />
+</div>
+
+<div class="table-wrap">
+  <div class="count-row" id="countRow">0 records</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Name</th><th>Age</th><th>Gender</th>
+        <th>Email</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="empty" id="emptyMsg" style="display:none;">No records found.</div>
+</div>
+
+<!-- FORM MODAL -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal">
+    <h3 id="modalTitle">Add New Record</h3>
+    <div class="field-row">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="fName" placeholder="e.g. Maria Santos" />
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input type="number" id="fAge" placeholder="e.g. 20" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Gender</label>
+        <select id="fGender">
+          <option value="">— Select —</option>
+          <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="fStatus">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="fEmail" placeholder="email@example.com" />
+    </div>
+    <div class="modal-btns">
+      <button class="btn-close-modal" onclick="closeForm()">Cancel</button>
+      <button class="btn-save" onclick="submitForm()">
+        <span id="submitLabel">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="delModal">
+  <div class="del-modal">
+    <h3>Delete Record</h3>
+    <p id="delMsg">Are you sure?</p>
+    <div class="del-btns">
+      <button class="btn-cancel-del" onclick="closeDelModal()">Cancel</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
